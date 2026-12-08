@@ -1,9 +1,7 @@
+import Formatting
 import Foundation
 import Testing
 
-@testable import Features
-
-@MainActor
 struct MetricFormattingTests {
   @Test(arguments: ["ja_JP", "en_JP", "en_US@measure=metric"])
   func metricSelection(_ identifier: String) {

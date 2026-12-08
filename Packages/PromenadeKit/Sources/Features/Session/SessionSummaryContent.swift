@@ -1,4 +1,5 @@
 import Domain
+import Formatting
 import SwiftUI
 
 /// The saved walk's route and metrics, shared by the post-walk summary and History details.

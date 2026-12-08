@@ -1,26 +1,30 @@
 import Foundation
 
-struct MetricFormatting {
-  enum DistanceUnit: Equatable {
+public struct MetricFormatting: Sendable {
+  public enum DistanceUnit: Equatable, Sendable {
     case kilometers, miles
 
     var length: UnitLength { self == .kilometers ? .kilometers : .miles }
-    var meters: Double { Measurement(value: 1, unit: length).converted(to: .meters).value }
+    public var meters: Double { Measurement(value: 1, unit: length).converted(to: .meters).value }
   }
 
   // This is a presentation threshold; it must not change persisted distance or route filtering.
   // Pace and speed over shorter distances are dominated by GPS noise.
-  static let rateDisplayMinimumDistance: Double = 50
-  let locale: Locale
+  private static let rateDisplayMinimumDistance: Double = 50
+  private let locale: Locale
 
-  var distanceUnit: DistanceUnit {
+  public init(locale: Locale) {
+    self.locale = locale
+  }
+
+  public var distanceUnit: DistanceUnit {
     switch locale.measurementSystem {
     case .us, .uk: .miles
     default: .kilometers
     }
   }
 
-  func distance(
+  public func distance(
     _ meters: Double, width: Measurement<UnitLength>.FormatStyle.UnitWidth = .abbreviated
   )
     -> String
@@ -34,7 +38,7 @@ struct MetricFormatting {
         .locale(locale))
   }
 
-  func duration(_ interval: TimeInterval) -> String {
+  public func duration(_ interval: TimeInterval) -> String {
     guard let seconds = wholeSeconds(interval, rounding: .down) else { return "--" }
     let minutes = seconds / 60
     let remainder = padded(seconds % 60)
@@ -42,7 +46,7 @@ struct MetricFormatting {
     return "\(seconds / 3600):\(padded(minutes % 60)):\(remainder)"
   }
 
-  func aggregateDuration(_ interval: TimeInterval) -> String {
+  public func aggregateDuration(_ interval: TimeInterval) -> String {
     guard let seconds = wholeSeconds(interval, rounding: .down) else { return "--" }
     // UnitsFormatStyle accepts one locale for both units and numbers. Keep English units,
     // including English digit grouping for large hour counts, regardless of device locale.
@@ -51,7 +55,7 @@ struct MetricFormatting {
         .locale(Locale(identifier: "en_US")))
   }
 
-  func durationAccessibility(_ interval: TimeInterval) -> String {
+  public func durationAccessibility(_ interval: TimeInterval) -> String {
     guard let seconds = wholeSeconds(interval, rounding: .down) else {
       return String(localized: "Not available", bundle: .module)
     }
@@ -66,17 +70,17 @@ struct MetricFormatting {
   }
 
   /// Unmeasured steps (`nil`) are shown as "--", never as zero.
-  func steps(_ steps: Int?) -> String {
+  public func steps(_ steps: Int?) -> String {
     guard let steps else { return "--" }
     return steps.formatted(.number.locale(locale))
   }
 
-  func stepsAccessibility(_ steps: Int?) -> String {
+  public func stepsAccessibility(_ steps: Int?) -> String {
     guard steps != nil else { return String(localized: "Not available", bundle: .module) }
     return self.steps(steps)
   }
 
-  func paceSeconds(secondsPerMeter: Double?, distance: Double) -> Int? {
+  private func paceSeconds(secondsPerMeter: Double?, distance: Double) -> Int? {
     guard distance.isFinite, distance >= Self.rateDisplayMinimumDistance,
       let secondsPerMeter, secondsPerMeter.isFinite, secondsPerMeter > 0
     else { return nil }
@@ -84,7 +88,7 @@ struct MetricFormatting {
     return wholeSeconds(secondsPerMeter * distanceUnit.meters, rounding: .toNearestOrAwayFromZero)
   }
 
-  func pace(secondsPerMeter: Double?, distance: Double) -> String {
+  public func pace(secondsPerMeter: Double?, distance: Double) -> String {
     guard let seconds = paceSeconds(secondsPerMeter: secondsPerMeter, distance: distance) else {
       return "--"
     }
@@ -95,7 +99,7 @@ struct MetricFormatting {
     }
   }
 
-  func paceAccessibility(secondsPerMeter: Double?, distance: Double) -> String {
+  public func paceAccessibility(secondsPerMeter: Double?, distance: Double) -> String {
     guard let seconds = paceSeconds(secondsPerMeter: secondsPerMeter, distance: distance) else {
       return String(localized: "Not available", bundle: .module)
     }
@@ -106,23 +110,26 @@ struct MetricFormatting {
     }
   }
 
-  func speed(metersPerSecond: Double?, distance: Double) -> String {
+  public func speed(metersPerSecond: Double?, distance: Double) -> String {
     speed(metersPerSecond, distance: distance, width: .abbreviated) ?? "--"
   }
 
-  func speedAccessibility(metersPerSecond: Double?, distance: Double) -> String {
+  public func speedAccessibility(metersPerSecond: Double?, distance: Double) -> String {
     speed(metersPerSecond, distance: distance, width: .wide)
       ?? String(localized: "Not available", bundle: .module)
   }
 
-  func dateTime(_ date: Date, in timeZone: TimeZone, deviceTimeZone: TimeZone = .current) -> String
+  public func dateTime(_ date: Date, in timeZone: TimeZone, deviceTimeZone: TimeZone = .current)
+    -> String
   {
     recorded(
       date, style: Date.FormatStyle(date: .abbreviated, time: .shortened, locale: locale),
       in: timeZone, deviceTimeZone: deviceTimeZone)
   }
 
-  func time(_ date: Date, in timeZone: TimeZone, deviceTimeZone: TimeZone = .current) -> String {
+  public func time(_ date: Date, in timeZone: TimeZone, deviceTimeZone: TimeZone = .current)
+    -> String
+  {
     recorded(
       date, style: Date.FormatStyle(date: .omitted, time: .shortened, locale: locale),
       in: timeZone, deviceTimeZone: deviceTimeZone)

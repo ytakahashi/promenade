@@ -1,5 +1,6 @@
 import Charts
 import Domain
+import Formatting
 import Foundation
 import SwiftUI
 
