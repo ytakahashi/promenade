@@ -1,4 +1,5 @@
 import Domain
+import Formatting
 import SwiftUI
 
 struct AllTimeCard: View {

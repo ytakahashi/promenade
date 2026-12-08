@@ -1,3 +1,4 @@
+import Formatting
 import Foundation
 
 /// Formatting for interval speeds, independent of the summary's average-speed display threshold.
