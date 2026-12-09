@@ -28,8 +28,9 @@ boot-simulator:
 	xcrun simctl bootstatus "$$udid" -b
 
 # The package targets iOS only, so tests run on a simulator via xcodebuild instead of `swift test`.
+# Xcode puts the test action on the package-wide scheme when there are multiple products.
 test:
-	cd Packages/PromenadeKit && xcodebuild test -scheme PromenadeKit -destination '$(DESTINATION)' -quiet $(XCODEBUILD_ARGS)
+	cd Packages/PromenadeKit && xcodebuild test -scheme PromenadeKit-Package -destination '$(DESTINATION)' -quiet $(XCODEBUILD_ARGS)
 
 # App-hosted unit tests and UI tests are intentionally separate from package tests.
 test-app:
