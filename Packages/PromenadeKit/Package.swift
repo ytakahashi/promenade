@@ -6,24 +6,26 @@ let package = Package(
   defaultLocalization: "en",
   platforms: [.iOS(.v26)],
   products: [
-    // A single product keeps the Xcode project wiring to one package dependency;
-    // the app imports only the modules it needs.
     .library(
       name: "PromenadeKit",
-      targets: ["Domain", "Formatting", "Persistence", "Sensors", "Tracking", "Features"]
-    )
+      targets: [
+        "Domain", "Formatting", "WalkActivity", "Persistence", "Sensors", "Tracking", "Features",
+      ]
+    ),
+    // Keep SwiftData and the sensors out of the widget extension's memory-limited process.
+    .library(name: "PromenadeWidgetKit", targets: ["Formatting", "WalkActivity"]),
   ],
   targets: [
     .target(name: "Domain"),
-    // Shared with the widget extension: depend on nothing beyond system frameworks so SwiftData and
-    // the sensors stay out of its process, and keep the default nonisolated so its views can use it.
+    // Keep both widget modules nonisolated and dependent only on system frameworks.
     .target(name: "Formatting", resources: [.process("Resources")]),
+    .target(name: "WalkActivity"),
     .target(name: "Persistence", dependencies: ["Domain"]),
     .target(name: "Sensors", dependencies: ["Domain"]),
     .target(name: "Tracking", dependencies: ["Domain", "Persistence", "Sensors"]),
     .target(
       name: "Features",
-      dependencies: ["Domain", "Formatting", "Persistence", "Tracking"],
+      dependencies: ["Domain", "Formatting", "WalkActivity", "Persistence", "Tracking"],
       resources: [.process("Resources")],
       swiftSettings: [.defaultIsolation(MainActor.self)]
     ),
@@ -32,7 +34,8 @@ let package = Package(
     .testTarget(name: "PersistenceTests", dependencies: ["Persistence", "Domain"]),
     .testTarget(name: "SensorsTests", dependencies: ["Sensors", "Domain"]),
     .testTarget(
-      name: "FeaturesTests", dependencies: ["Features", "Domain", "Persistence", "Tracking"]),
+      name: "FeaturesTests",
+      dependencies: ["Features", "Domain", "Persistence", "Tracking", "WalkActivity"]),
     .testTarget(
       name: "TrackingTests", dependencies: ["Tracking", "Domain", "Persistence", "Sensors"]),
   ]
