@@ -2,13 +2,18 @@ import Foundation
 import WalkActivity
 
 struct WalkActivityUpdatePolicy {
-  private static let periodicInterval: TimeInterval = 60
+  static let periodicInterval: TimeInterval = 60
   private static let minimumInterval: TimeInterval = 10
   private static let distanceThreshold: Double = 10
 
   struct Sent: Equatable {
     let state: WalkActivityAttributes.ContentState
     let date: Date
+  }
+
+  func staleDate(for state: WalkActivityAttributes.ContentState, sentAt date: Date) -> Date? {
+    // Only recording receives heartbeats. Paused and interrupted walks can wait indefinitely.
+    state.status == .recording ? date.addingTimeInterval(3 * Self.periodicInterval) : nil
   }
 
   func shouldSend(_ state: WalkActivityAttributes.ContentState, at now: Date, last: Sent?) -> Bool {

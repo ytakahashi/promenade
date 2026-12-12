@@ -11,8 +11,10 @@ struct AppDependencies {
   let store: SwiftDataTrackingStore
   let stepQuery: StepQuery
   let engine: TrackingEngine
+  let walkActivity: WalkActivityController
   let refresher: DerivedDataRefresher
   let pedometer: any PedometerProvider
+  private let sessionLoader: SessionRecordLoader
 
   init(
     container: ModelContainer, sensors: AppSensors, configuration: TrackingConfiguration,
@@ -26,6 +28,10 @@ struct AppDependencies {
       store: store, provider: sensors.provider, locationSession: sensors.session,
       pedometer: sensors.pedometer, configuration: configuration)
     let engine = engine
+    let sessionLoader = SessionRecordLoader(container: container)
+    self.sessionLoader = sessionLoader
+    walkActivity = WalkActivityController(
+      engine: engine, route: configuration.route, readSession: sessionLoader.session(id:))
     refresher = DerivedDataRefresher(
       pendingIDs: { try readRecomputeIDs(container) }, recomputer: store,
       // A start in progress is still idle until its session exists; it counts as recording.
@@ -33,7 +39,7 @@ struct AppDependencies {
   }
 
   func readSession(id: UUID) async throws -> SessionRecord? {
-    try await SessionRecordLoader(container: container).session(id: id)
+    try await sessionLoader.session(id: id)
   }
 
   func motionAccess() -> MotionAccessState {

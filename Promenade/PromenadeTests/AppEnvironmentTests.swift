@@ -28,6 +28,7 @@ struct AppEnvironmentTests {
 
   @Test func unexpectedSensorSetupErrorIsNotReportedAsReplayData() {
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { try ModelContainerFactory.make(inMemory: true) },
       makeSensors: { throw Failure.injected })
     guard case .failed(let failure) = environment.state else {
@@ -43,6 +44,7 @@ struct AppEnvironmentTests {
     var containers = 0
     var sensors = 0
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: {
         containers += 1
         if containers == 1 { throw Failure.injected }
@@ -78,6 +80,7 @@ struct AppEnvironmentTests {
       timeZoneIdentifier: "UTC", segments: [])
     let session = StubLocationSession()
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: {
         containers += 1
         return try ModelContainerFactory.make(inMemory: true)
@@ -121,6 +124,7 @@ struct AppEnvironmentTests {
     let start = Date()
     let id = UUID()
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { try ModelContainerFactory.make(inMemory: true) },
       makeSensors: { AppSensors(provider: IdleProvider(), session: session, authorization: nil) },
       readUnfinished: { container in
@@ -170,6 +174,7 @@ struct AppEnvironmentTests {
       id: UUID(), startDate: Date(), state: .recording,
       timeZoneIdentifier: "UTC", segments: [])
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { try ModelContainerFactory.make(inMemory: true) },
       makeSensors: { AppSensors(provider: IdleProvider(), session: session, authorization: nil) },
       readUnfinished: { _ in [record] })
@@ -205,6 +210,7 @@ struct AppEnvironmentTests {
     var reads = 0
     var timeout: TimeInterval?
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { try ModelContainerFactory.make(inMemory: true) },
       makeSensors: { AppSensors(provider: IdleProvider(), session: session, authorization: nil) },
       readUnfinished: {
@@ -272,12 +278,42 @@ struct AppEnvironmentTests {
   }
 
   @Test(.timeLimit(.minutes(1)))
+  func startsWalkActivityOnceAfterRecoveryCompletes() async throws {
+    let session = StubLocationSession()
+    session.holdActivation = true
+    var startedPhases: [TrackingPhase] = []
+    let environment = AppEnvironment(
+      startWalkActivity: { startedPhases.append($0.engine.phase) },
+      makeContainer: { try ModelContainerFactory.make(inMemory: true) },
+      makeSensors: { AppSensors(provider: IdleProvider(), session: session, authorization: nil) })
+    let dependencies = try #require(environment.dependencies)
+    let id = UUID()
+    try await dependencies.store.createSession(id: id, startDate: Date(), timeZone: .current)
+
+    environment.beginRecovery(launch: .background)
+    await session.waitUntilActivating()
+    environment.didBecomeActive()
+    #expect(startedPhases.isEmpty)
+
+    session.releaseActivation()
+    await environment.recoveryCompletionTask?.value
+    #expect(dependencies.engine.liveSession?.id == id)
+    #expect(startedPhases == [.recording(.searching)])
+
+    environment.beginRecovery(launch: .background)
+    environment.didBecomeActive()
+    await environment.recoveryCompletionTask?.value
+    #expect(startedPhases.count == 1)
+  }
+
+  @Test(.timeLimit(.minutes(1)))
   func backgroundFlushDoesNotCancelOrWaitForRecoveryAuthorization() async throws {
     let container = try ModelContainerFactory.make(inMemory: true)
     let session = StubLocationSession()
     session.holdActivation = true
     var record: SessionRecord?
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { container },
       makeSensors: { AppSensors(provider: IdleProvider(), session: session, authorization: nil) },
       readUnfinished: { _ in [try #require(record)] })
@@ -313,6 +349,7 @@ struct AppEnvironmentTests {
     let enabled = Mutex(true)
     let monitor = LocationAuthorizationMonitor(readServicesEnabled: { enabled.withLock { $0 } })
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { try ModelContainerFactory.make(inMemory: true) },
       makeSensors: {
         AppSensors(provider: IdleProvider(), session: StubLocationSession(), authorization: monitor)
@@ -327,6 +364,7 @@ struct AppEnvironmentTests {
   #if DEBUG
     @Test func invalidStoreOptionNeverFallsBackToTheRegularStore() {
       let environment = AppEnvironment(
+        startWalkActivity: { _ in },
         makeContainer: {
           try AppEnvironment.makeContainer(arguments: ["-StoreURL", "walks.store"])
         },
@@ -366,6 +404,7 @@ struct AppEnvironmentTests {
       ] {
         var containers = 0
         let environment = AppEnvironment(
+          startWalkActivity: { _ in },
           makeContainer: {
             containers += 1
             return try ModelContainerFactory.make(inMemory: true)
@@ -385,6 +424,7 @@ struct AppEnvironmentTests {
         UUID().uuidString + ".gpx")
       defer { try? FileManager.default.removeItem(at: url) }
       let environment = AppEnvironment(
+        startWalkActivity: { _ in },
         makeContainer: { try ModelContainerFactory.make(inMemory: true) },
         makeSensors: { try AppSensors.make(arguments: ["-ReplayGPX", url.path]) })
       #expect(environment.dependencies == nil)
@@ -411,6 +451,7 @@ struct AppEnvironmentTests {
   func refreshWaitsForRecoveryAndActiveRegardlessOfOrder(activeFirst: Bool) async throws {
     var reads = 0
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { try ModelContainerFactory.make(inMemory: true) },
       makeSensors: {
         AppSensors(provider: IdleProvider(), session: StubLocationSession(), authorization: nil)
@@ -442,6 +483,7 @@ struct AppEnvironmentTests {
   @Test func backgroundCancelsRefreshWithoutRestart() async throws {
     var reads = 0
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { try ModelContainerFactory.make(inMemory: true) },
       makeSensors: {
         AppSensors(provider: IdleProvider(), session: StubLocationSession(), authorization: nil)
@@ -469,6 +511,7 @@ struct AppEnvironmentTests {
     let session = StubLocationSession()
     var reads = 0
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { try ModelContainerFactory.make(inMemory: true) },
       makeSensors: { AppSensors(provider: IdleProvider(), session: session, authorization: nil) },
       readRecomputeIDs: { _ in
@@ -497,6 +540,7 @@ struct AppEnvironmentTests {
     let container = try ModelContainerFactory.make(inMemory: true)
     var reads = 0
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { container },
       makeSensors: { AppSensors(provider: IdleProvider(), session: session, authorization: nil) },
       readRecomputeIDs: { _ in
@@ -530,6 +574,7 @@ struct AppEnvironmentTests {
     var recoveryReads = 0
     var refreshReads = 0
     let environment = AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { try ModelContainerFactory.make(inMemory: true) },
       makeSensors: {
         AppSensors(provider: IdleProvider(), session: StubLocationSession(), authorization: nil)
@@ -559,6 +604,7 @@ struct AppEnvironmentTests {
     ])
     func invalidSeedOptionsFailBeforeCreatingDependencies(arguments: [String]) {
       let environment = AppEnvironment(
+        startWalkActivity: { _ in },
         makeContainer: { try AppEnvironment.makeContainer(arguments: arguments) },
         makeSensors: {
           AppSensors(provider: IdleProvider(), session: StubLocationSession(), authorization: nil)
@@ -584,6 +630,7 @@ struct AppEnvironmentTests {
         "-StoreURL", directory.appendingPathComponent("walks.store").path, "-SeedSessions", "5",
       ]
       let environment = AppEnvironment(
+        startWalkActivity: { _ in },
         makeContainer: { try AppEnvironment.makeContainer(arguments: arguments) },
         makeSensors: {
           AppSensors(provider: IdleProvider(), session: StubLocationSession(), authorization: nil)
@@ -606,6 +653,7 @@ struct AppEnvironmentTests {
 
   private func makeEnvironment() throws -> AppEnvironment {
     AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { try ModelContainerFactory.make(inMemory: true) },
       makeSensors: {
         AppSensors(provider: IdleProvider(), session: StubLocationSession(), authorization: nil)
