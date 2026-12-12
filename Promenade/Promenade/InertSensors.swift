@@ -34,6 +34,7 @@ extension AppEnvironment {
   /// test results depend on the simulator's data and write to it.
   static func unitTestHost() -> AppEnvironment {
     AppEnvironment(
+      startWalkActivity: { _ in },
       makeContainer: { try ModelContainerFactory.make(inMemory: true) },
       makeSensors: {
         AppSensors(

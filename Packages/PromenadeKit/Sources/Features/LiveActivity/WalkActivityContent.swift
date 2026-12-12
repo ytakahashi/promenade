@@ -3,7 +3,7 @@ import Foundation
 import Tracking
 import WalkActivity
 
-struct WalkActivitySnapshot: Equatable {
+struct WalkActivitySnapshot: Equatable, Sendable {
   let phase: TrackingPhase
   let record: SessionRecord
   let distance: Double
@@ -40,8 +40,23 @@ enum WalkActivityContent {
     let timing = SessionMetricsCalculator.timing(
       segments: snapshot.record.segments, sessionStart: snapshot.record.startDate, asOf: asOf)
     let metrics = SessionMetrics(distance: snapshot.distance, timing: timing, steps: snapshot.steps)
-    return WalkActivityAttributes.ContentState(
-      status: status, walkingClockStart: asOf.addingTimeInterval(-timing.walking),
+    return state(status: status, metrics: metrics, asOf: asOf, isClockRunning: isClockRunning)
+  }
+
+  @concurrent
+  nonisolated static func finishedState(
+    for record: SessionRecord, filter: RouteFilter
+  ) async -> WalkActivityAttributes.ContentState? {
+    guard record.state == .finished, let end = record.endDate else { return nil }
+    let metrics = SessionMetricsCalculator.metrics(for: record, filter: filter, asOf: end)
+    return state(status: .finished, metrics: metrics, asOf: end, isClockRunning: false)
+  }
+
+  private nonisolated static func state(
+    status: WalkActivityStatus, metrics: SessionMetrics, asOf: Date, isClockRunning: Bool
+  ) -> WalkActivityAttributes.ContentState {
+    .init(
+      status: status, walkingClockStart: asOf.addingTimeInterval(-metrics.timing.walking),
       clockPausedAt: isClockRunning ? nil : asOf, distance: metrics.distance,
       averagePace: metrics.averagePace, steps: metrics.steps)
   }

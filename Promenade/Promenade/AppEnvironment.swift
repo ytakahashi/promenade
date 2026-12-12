@@ -28,6 +28,7 @@ final class AppEnvironment {
   @ObservationIgnored private var isActive = false
   @ObservationIgnored private var observedActive = false
   @ObservationIgnored private var sensors: AppSensors?
+  @ObservationIgnored private let startWalkActivity: @MainActor (AppDependencies) -> Void
   @ObservationIgnored private let makeSensors: @MainActor () throws -> AppSensors
   @ObservationIgnored private let makeContainer: @MainActor () throws -> ModelContainer
   @ObservationIgnored private let readUnfinished:
@@ -45,6 +46,7 @@ final class AppEnvironment {
   }
 
   init(
+    startWalkActivity: @escaping @MainActor (AppDependencies) -> Void = { $0.walkActivity.start() },
     configuration: TrackingConfiguration = .default,
     makeContainer: @escaping @MainActor () throws -> ModelContainer = {
       try AppEnvironment.makeContainer(arguments: ProcessInfo.processInfo.arguments)
@@ -63,6 +65,7 @@ final class AppEnvironment {
     }
   ) {
     self.configuration = configuration
+    self.startWalkActivity = startWalkActivity
     self.makeContainer = makeContainer
     self.makeSensors = makeSensors
     self.readUnfinished = readUnfinished
@@ -100,6 +103,9 @@ final class AppEnvironment {
           await recoveryTask.value
           guard !Task.isCancelled, !recoveryTask.isCancelled, let self else { return }
           self.recoveryCompleted = true
+          if let dependencies = self.dependencies {
+            self.startWalkActivity(dependencies)
+          }
           self.startRefreshIfReady()
         }
       }

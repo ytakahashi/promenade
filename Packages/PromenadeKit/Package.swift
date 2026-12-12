@@ -35,7 +35,7 @@ let package = Package(
     .testTarget(name: "SensorsTests", dependencies: ["Sensors", "Domain"]),
     .testTarget(
       name: "FeaturesTests",
-      dependencies: ["Features", "Domain", "Persistence", "Tracking", "WalkActivity"]),
+      dependencies: ["Features", "Domain", "Persistence", "Sensors", "Tracking", "WalkActivity"]),
     .testTarget(
       name: "TrackingTests", dependencies: ["Tracking", "Domain", "Persistence", "Sensors"]),
   ]
