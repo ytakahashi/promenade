@@ -7,7 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C83FDAB694D4519A4C385178 /* PromenadeWidgetKit in Frameworks */ = {isa = PBXBuildFile; productRef = 71A0382A6155BEDCC4A5C0A8 /* PromenadeWidgetKit */; };
 		E744D9B03086CC1C00E6C911 /* PromenadeKit in Frameworks */ = {isa = PBXBuildFile; productRef = E744D9B13086CC1C00E6C911 /* PromenadeKit */; };
+		E7AEA0E830CD13250075414B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E7AEA0E730CD13250075414B /* WidgetKit.framework */; };
+		E7AEA0EA30CD13250075414B /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E7AEA0E930CD13250075414B /* SwiftUI.framework */; };
+		E7AEA0F530CD13260075414B /* PromenadeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E7AEA0E530CD13250075414B /* PromenadeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -25,12 +29,36 @@
 			remoteGlobalIDString = E744D9813086CC1B00E6C911;
 			remoteInfo = Promenade;
 		};
+		E7AEA0F330CD13260075414B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E744D97A3086CC1B00E6C911 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E7AEA0E430CD13250075414B;
+			remoteInfo = PromenadeWidgets;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E7AEA0F630CD13260075414B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E7AEA0F530CD13260075414B /* PromenadeWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		E744D9823086CC1B00E6C911 /* Promenade.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Promenade.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E744D98F3086CC1C00E6C911 /* PromenadeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PromenadeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E744D9993086CC1C00E6C911 /* PromenadeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PromenadeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7AEA0E530CD13250075414B /* PromenadeWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PromenadeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7AEA0E730CD13250075414B /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
+		E7AEA0E930CD13250075414B /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -40,6 +68,13 @@
 				Info.plist,
 			);
 			target = E744D9813086CC1B00E6C911 /* Promenade */;
+		};
+		E7AEA0FA30CD13260075414B /* Exceptions for "PromenadeWidgets" folder in "PromenadeWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = E7AEA0E430CD13250075414B /* PromenadeWidgets */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -54,12 +89,24 @@
 		};
 		E744D9923086CC1C00E6C911 /* PromenadeTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = PromenadeTests;
 			sourceTree = "<group>";
 		};
 		E744D99C3086CC1C00E6C911 /* PromenadeUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = PromenadeUITests;
+			sourceTree = "<group>";
+		};
+		E7AEA0EB30CD13250075414B /* PromenadeWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E7AEA0FA30CD13260075414B /* Exceptions for "PromenadeWidgets" folder in "PromenadeWidgets" target */,
+			);
+			path = PromenadeWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -87,6 +134,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E7AEA0E230CD13250075414B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E7AEA0EA30CD13250075414B /* SwiftUI.framework in Frameworks */,
+				E7AEA0E830CD13250075414B /* WidgetKit.framework in Frameworks */,
+				C83FDAB694D4519A4C385178 /* PromenadeWidgetKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -96,6 +153,8 @@
 				E744D9843086CC1B00E6C911 /* Promenade */,
 				E744D9923086CC1C00E6C911 /* PromenadeTests */,
 				E744D99C3086CC1C00E6C911 /* PromenadeUITests */,
+				E7AEA0EB30CD13250075414B /* PromenadeWidgets */,
+				E7AEA0E630CD13250075414B /* Frameworks */,
 				E744D9833086CC1B00E6C911 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -106,8 +165,18 @@
 				E744D9823086CC1B00E6C911 /* Promenade.app */,
 				E744D98F3086CC1C00E6C911 /* PromenadeTests.xctest */,
 				E744D9993086CC1C00E6C911 /* PromenadeUITests.xctest */,
+				E7AEA0E530CD13250075414B /* PromenadeWidgets.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		E7AEA0E630CD13250075414B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E7AEA0E730CD13250075414B /* WidgetKit.framework */,
+				E7AEA0E930CD13250075414B /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -120,10 +189,12 @@
 				E744D97E3086CC1B00E6C911 /* Sources */,
 				E744D97F3086CC1B00E6C911 /* Frameworks */,
 				E744D9803086CC1B00E6C911 /* Resources */,
+				E7AEA0F630CD13260075414B /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E7AEA0F430CD13260075414B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				E744D9843086CC1B00E6C911 /* Promenade */,
@@ -153,8 +224,6 @@
 				E744D9923086CC1C00E6C911 /* PromenadeTests */,
 			);
 			name = PromenadeTests;
-			packageProductDependencies = (
-			);
 			productName = PromenadeTests;
 			productReference = E744D98F3086CC1C00E6C911 /* PromenadeTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -176,11 +245,32 @@
 				E744D99C3086CC1C00E6C911 /* PromenadeUITests */,
 			);
 			name = PromenadeUITests;
-			packageProductDependencies = (
-			);
 			productName = PromenadeUITests;
 			productReference = E744D9993086CC1C00E6C911 /* PromenadeUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		E7AEA0E430CD13250075414B /* PromenadeWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E7AEA0F930CD13260075414B /* Build configuration list for PBXNativeTarget "PromenadeWidgets" */;
+			buildPhases = (
+				E7AEA0E130CD13250075414B /* Sources */,
+				E7AEA0E230CD13250075414B /* Frameworks */,
+				E7AEA0E330CD13250075414B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E7AEA0EB30CD13250075414B /* PromenadeWidgets */,
+			);
+			name = PromenadeWidgets;
+			packageProductDependencies = (
+				71A0382A6155BEDCC4A5C0A8 /* PromenadeWidgetKit */,
+			);
+			productName = PromenadeWidgets;
+			productReference = E7AEA0E530CD13250075414B /* PromenadeWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -189,7 +279,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2660;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
 					E744D9813086CC1B00E6C911 = {
@@ -203,6 +293,9 @@
 						CreatedOnToolsVersion = 26.6;
 						TestTargetID = E744D9813086CC1B00E6C911;
 					};
+					E7AEA0E430CD13250075414B = {
+						CreatedOnToolsVersion = 27.2;
+					};
 				};
 			};
 			buildConfigurationList = E744D97D3086CC1B00E6C911 /* Build configuration list for PBXProject "Promenade" */;
@@ -215,7 +308,7 @@
 			mainGroup = E744D9793086CC1B00E6C911;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				E744D9B23086CC1C00E6C911 /* XCLocalSwiftPackageReference "../Packages/PromenadeKit" */,
+				E744D9B23086CC1C00E6C911 /* XCLocalSwiftPackageReference "PromenadeKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E744D9833086CC1B00E6C911 /* Products */;
@@ -225,6 +318,7 @@
 				E744D9813086CC1B00E6C911 /* Promenade */,
 				E744D98E3086CC1C00E6C911 /* PromenadeTests */,
 				E744D9983086CC1C00E6C911 /* PromenadeUITests */,
+				E7AEA0E430CD13250075414B /* PromenadeWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -245,6 +339,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		E744D9973086CC1C00E6C911 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E7AEA0E330CD13250075414B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -275,6 +376,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E7AEA0E130CD13250075414B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -287,6 +395,11 @@
 			isa = PBXTargetDependency;
 			target = E744D9813086CC1B00E6C911 /* Promenade */;
 			targetProxy = E744D99A3086CC1C00E6C911 /* PBXContainerItemProxy */;
+		};
+		E7AEA0F430CD13260075414B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E7AEA0E430CD13250075414B /* PromenadeWidgets */;
+			targetProxy = E7AEA0F330CD13260075414B /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -560,6 +673,70 @@
 			};
 			name = Release;
 		};
+		E7AEA0F730CD13260075414B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5Y2GAB3PLW;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PromenadeWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PromenadeWidgets;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.ytakahashi.Promenade.PromenadeWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E7AEA0F830CD13260075414B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5Y2GAB3PLW;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PromenadeWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PromenadeWidgets;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.ytakahashi.Promenade.PromenadeWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -599,16 +776,30 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		E7AEA0F930CD13260075414B /* Build configuration list for PBXNativeTarget "PromenadeWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7AEA0F730CD13260075414B /* Debug */,
+				E7AEA0F830CD13260075414B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		E744D9B23086CC1C00E6C911 /* XCLocalSwiftPackageReference "../Packages/PromenadeKit" */ = {
+		E744D9B23086CC1C00E6C911 /* XCLocalSwiftPackageReference "PromenadeKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../Packages/PromenadeKit;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		71A0382A6155BEDCC4A5C0A8 /* PromenadeWidgetKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E744D9B23086CC1C00E6C911 /* XCLocalSwiftPackageReference "PromenadeKit" */;
+			productName = PromenadeWidgetKit;
+		};
 		E744D9B13086CC1C00E6C911 /* PromenadeKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = PromenadeKit;

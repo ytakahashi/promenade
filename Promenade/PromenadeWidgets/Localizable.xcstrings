@@ -1,0 +1,36 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Average pace": {
+      "extractionState": "manual"
+    },
+    "Distance": {
+      "extractionState": "manual"
+    },
+    "Finished": {
+      "extractionState": "manual"
+    },
+    "Paused": {
+      "extractionState": "manual"
+    },
+    "Recording": {
+      "extractionState": "manual"
+    },
+    "Recording interrupted": {
+      "extractionState": "manual"
+    },
+    "Steps": {
+      "extractionState": "manual"
+    },
+    "Updates stopped": {
+      "extractionState": "manual"
+    },
+    "Waiting for location": {
+      "extractionState": "manual"
+    },
+    "Walking time": {
+      "extractionState": "manual"
+    }
+  },
+  "version": "1.0"
+}

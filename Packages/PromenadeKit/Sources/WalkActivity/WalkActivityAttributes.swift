@@ -41,4 +41,5 @@ public enum WalkActivityStatus: String, Codable, Hashable, Sendable {
   case paused
   case waitingForLocation
   case needsAttention
+  case finished
 }
