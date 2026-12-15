@@ -9,7 +9,7 @@ struct WalkActivityLockScreen: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
       HStack(spacing: 12) {
-        WalkActivityStatusView(status: state.status, isStale: isStale)
+        WalkActivityHeader(status: state.status, isStale: isStale, logoSize: 28)
           .frame(maxWidth: .infinity, alignment: .leading)
         WalkActivityClock(state: state, alignment: .trailing)
           .font(.largeTitle.weight(.semibold))
@@ -33,7 +33,7 @@ struct WalkActivityExpandedDetails: View {
 
   var body: some View {
     VStack(spacing: 6) {
-      WalkActivityStatusView(status: state.status, isStale: isStale)
+      WalkActivityHeader(status: state.status, isStale: isStale, logoSize: 20)
       HStack(spacing: 16) {
         WalkActivityMetric(.pace, state: state)
         Spacer(minLength: 0)
@@ -46,21 +46,43 @@ struct WalkActivityExpandedDetails: View {
   }
 }
 
-private struct WalkActivityStatusView: View {
+/// Identifies the app, and adds the status only when the walk is not being recorded normally.
+private struct WalkActivityHeader: View {
   let status: WalkActivityStatus
   let isStale: Bool
+  let logoSize: CGFloat
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 2) {
-      Text(status.displayLabel)
-        .font(.subheadline.weight(.semibold))
-      if isStale {
-        Label("Updates stopped", systemImage: "exclamationmark.circle")
-          .font(.caption)
-          .foregroundStyle(.secondary)
+    HStack(spacing: 8) {
+      // Extensions cannot load the app's icon. ActivityKit also rejects images larger than the
+      // presentation, so this is a separate, small asset.
+      Image(.appLogo)
+        .resizable()
+        .frame(width: logoSize, height: logoSize)
+        .clipShape(.rect(cornerRadius: logoSize * 0.225, style: .continuous))
+      VStack(alignment: .leading, spacing: 2) {
+        Text(verbatim: Self.appName)
+          .font(.subheadline.weight(.semibold))
+          .lineLimit(1)
+          .minimumScaleFactor(0.65)
+        if isStale {
+          Label("Updates stopped", systemImage: "exclamationmark.circle")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        } else if status != .recording {
+          Text(status.displayLabel)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
       }
     }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(Text(verbatim: Self.appName))
+    .accessibilityValue(Text(isStale ? "Updates stopped" : status.displayLabel))
   }
+
+  // The extension's bundle has its own display name, so it cannot supply the app's name.
+  private static let appName = "Promenade"
 }
 
 extension WalkActivityStatus {
